@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetLearn - Media Pembelajaran Jaringan Nirkabel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <button type="button" onclick="switchPage('beranda')" class="flex items-center gap-3 text-blue-600 font-extrabold text-2xl tracking-tight focus:outline-none">
+                <div class="bg-blue-600 text-white w-11 h-11 rounded-xl flex items-center justify-center shadow-md shadow-blue-600/20">
+                    <i class="fa-solid fa-wifi text-lg"></i>
+                </div>
+                <span>NetLearn<span class="text-indigo-600">.</span></span>
+            </button>
+
+            <nav class="flex items-center gap-1 sm:gap-2 bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
+                <button type="button" onclick="switchPage('beranda')" id="nav-beranda" class="nav-btn px-4 py-2.5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 bg-blue-600 text-white shadow-sm">
+                    <i class="fa-solid fa-house"></i>
+                    <span class="hidden sm:inline">Beranda</span>
+                </button>
+                <button type="button" onclick="switchPage('skala')" id="nav-skala" class="nav-btn px-4 py-2.5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 text-slate-600 hover:text-slate-900">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span class="hidden sm:inline">Skala Jaringan</span>
+                </button>
+                <button type="button" onclick="switchPage('media')" id="nav-media" class="nav-btn px-4 py-2.5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 text-slate-600 hover:text-slate-900">
+                    <i class="fa-solid fa-tower-cell"></i>
+                    <span class="hidden sm:inline">Media Transmisi</span>
+                </button>
+                <button type="button" onclick="switchPage('simulasi')" id="nav-simulasi" class="nav-btn px-4 py-2.5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 text-slate-600 hover:text-slate-900">
+                    <i class="fa-solid fa-gamepad"></i>
+                    <span class="hidden sm:inline">Lab Simulasi</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow flex flex-col justify-center">
+
+        <!-- ========================================== -->
+        <!-- PAGE 1: BERANDA                            -->
+        <!-- ========================================== -->
+        <section id="page-beranda" class="page-section page-active py-12 px-4">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid lg:grid-cols-2 gap-12 items-center bg-gradient-to-br from-blue-50 via-white to-indigo-50 p-8 md:p-14 rounded-[2.5rem] border border-blue-100 shadow-xl shadow-blue-900/5">
+
+                    <!-- Left Column -->
+                    <div class="space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100 text-blue-700 font-bold text-sm">
+                            <i class="fa-solid fa-bolt"></i> Modul Interaktif Per-Halaman
+                        </div>
+                        <h1 class="text-4xl sm:text-6xl font-black text-slate-900 leading-tight">
+                            Eksplorasi Dunia <br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Tanpa Kabel.</span>
+                        </h1>
+                        <p class="text-lg text-slate-600 max-w-xl mx-auto lg:mx-0 font-medium">
+                            Pahami bagaimana data berpindah melalui udara menggunakan gelombang elektromagnetik dengan cara visual, ringkas, dan interaktif.
+                        </p>
+
+                        <!-- Quick Stats -->
+                        <div class="grid grid-cols-3 gap-3 pt-2 max-w-lg mx-auto lg:mx-0">
+                            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm text-center">
+                                <span class="block text-2xl font-black text-blue-600">4</span>
+                                <span class="text-xs font-bold text-slate-500">Skala Area</span>
+                            </div>
+                            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm text-center">
+                                <span class="block text-2xl font-black text-indigo-600">4</span>
+                                <span class="text-xs font-bold text-slate-500">Teknologi Utama</span>
+                            </div>
+                            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm text-center">
+                                <span class="block text-2xl font-black text-emerald-600">4</span>
+                                <span class="text-xs font-bold text-slate-500">Misi Praktek</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 flex flex-wrap gap-4 justify-center lg:justify-start">
+                            <button type="button" onclick="switchPage('skala')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-8 py-4 rounded-2xl shadow-lg shadow-blue-600/30 transition transform hover:-translate-y-0.5 flex items-center gap-3 text-base">
+                                Mulai Belajar Sekarang <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button type="button" onclick="switchPage('simulasi')" class="bg-white hover:bg-slate-50 text-slate-800 border-2 border-slate-200 font-bold px-7 py-4 rounded-2xl transition flex items-center gap-3 text-base">
+                                <i class="fa-solid fa-play text-indigo-600"></i> Langsung Simulasi
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Column Illustration -->
+                    <div class="relative">
+                        <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white animate-float aspect-video bg-slate-900">
+                            <img src="Gambar/Ilustrasi Jaringan Nirkabel Home Landing .jpeg" alt="Ilustrasi Jaringan Nirkabel Modern" class="w-full h-full object-cover">
+                        </div>
+                        <div class="absolute -bottom-5 -left-2 sm:-left-5 bg-white p-4 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-wave-square"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-bold text-slate-400">Media Udara</div>
+                                <div class="text-sm font-extrabold text-slate-800">Frekuensi Radio &amp; Cahaya</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PAGE 2: SKALA JARINGAN                     -->
+        <!-- ========================================== -->
+        <section id="page-skala" class="page-section hidden py-10 px-4">
+            <div class="max-w-7xl mx-auto">
+
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                    <div>
+                        <span class="text-blue-600 font-extrabold text-sm uppercase tracking-wider">Halaman 1 dari 3 • Materi Dasar</span>
+                        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-1">Klasifikasi Skala Jaringan Nirkabel</h2>
+                    </div>
+                    <p class="text-slate-600 font-medium max-w-md">
+                        Klik salah satu kartu skala jaringan di bawah untuk melihat penjelasan detail dan ilustrasinya!
+                    </p>
+                </div>
+
+                <!-- 4 Cards Grid -->
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+
+                    <!-- WPAN Card -->
+                    <div onclick="openSkalaModal('wpan')" class="group bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 flex flex-col cursor-pointer transform hover:-translate-y-2">
+                        <div class="relative overflow-hidden aspect-video bg-slate-900">
+                            <img src="Gambar/WPAN (Wireless Personal Area Network.jpeg" alt="WPAN (Wireless Personal Area Network)" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <div class="absolute inset-0 bg-indigo-900/10 group-hover:bg-indigo-900/0 transition"></div>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between">
+                            <div>
+                                <div class="inline-block px-3 py-1 rounded-lg bg-indigo-100 text-indigo-700 font-extrabold text-xs mb-3">
+                                    Jarak: 1 - 10 Meter
+                                </div>
+                                <h3 class="text-xl font-black text-slate-900 mb-2 group-hover:text-indigo-600 transition">WPAN</h3>
+                                <p class="text-slate-600 text-sm font-medium mb-4">
+                                    Jaringan area pribadi di sekitar tubuh pengguna.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500">
+                                <span>Contoh: Bluetooth</span>
+                                <span class="text-indigo-600 group-hover:translate-x-1 transition flex items-center gap-1">Detail <i class="fa-solid fa-arrow-right"></i></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WLAN Card -->
+                    <div onclick="openSkalaModal('wlan')" class="group bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 flex flex-col cursor-pointer transform hover:-translate-y-2">
+                        <div class="relative overflow-hidden aspect-video bg-slate-900">
+                            <img src="Gambar/WLAN (Wireless Local Area Network).jpeg" alt="WLAN (Wireless Local Area Network)" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <div class="absolute inset-0 bg-blue-900/10 group-hover:bg-blue-900/0 transition"></div>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between">
+                            <div>
+                                <div class="inline-block px-3 py-1 rounded-lg bg-blue-100 text-blue-700 font-extrabold text-xs mb-3">
+                                    Jarak: 10 - 100 Meter
+                                </div>
+                                <h3 class="text-xl font-black text-slate-900 mb-2 group-hover:text-blue-600 transition">WLAN</h3>
+                                <p class="text-slate-600 text-sm font-medium mb-4">
+                                    Jaringan lokal dalam satu gedung atau rumah.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500">
+                                <span>Contoh: Wi-Fi</span>
+                                <span class="text-blue-600 group-hover:translate-x-1 transition flex items-center gap-1">Detail <i class="fa-solid fa-arrow-right"></i></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WMAN Card -->
+                    <div onclick="openSkalaModal('wman')" class="group bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 flex flex-col cursor-pointer transform hover:-translate-y-2">
+                        <div class="relative overflow-hidden aspect-video bg-slate-900">
+                            <img src="Gambar/WMAN (Wireless Metropolitan Area Network).jpeg" alt="WMAN (Wireless Metropolitan Area Network)" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <div class="absolute inset-0 bg-emerald-900/10 group-hover:bg-emerald-900/0 transition"></div>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between">
+                            <div>
+                                <div class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-700 font-extrabold text-xs mb-3">
+                                    Jarak: 5 - 50 KM
+                                </div>
+                                <h3 class="text-xl font-black text-slate-900 mb-2 group-hover:text-emerald-600 transition">WMAN</h3>
+                                <p class="text-slate-600 text-sm font-medium mb-4">
+                                    Menghubungkan beberapa gedung dalam satu kota.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500">
+                                <span>Contoh: WiMAX</span>
+                                <span class="text-emerald-600 group-hover:translate-x-1 transition flex items-center gap-1">Detail <i class="fa-solid fa-arrow-right"></i></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WWAN Card -->
+                    <div onclick="openSkalaModal('wwan')" class="group bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 flex flex-col cursor-pointer transform hover:-translate-y-2">
+                        <div class="relative overflow-hidden aspect-video bg-slate-900">
+                            <img src="Gambar/WWAN (Wireless Wide Area Network).jpeg" alt="WWAN (Wireless Wide Area Network)" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <div class="absolute inset-0 bg-orange-900/10 group-hover:bg-orange-900/0 transition"></div>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between">
+                            <div>
+                                <div class="inline-block px-3 py-1 rounded-lg bg-orange-100 text-orange-700 font-extrabold text-xs mb-3">
+                                    Jarak: Seluruh Dunia
+                                </div>
+                                <h3 class="text-xl font-black text-slate-900 mb-2 group-hover:text-orange-600 transition">WWAN</h3>
+                                <p class="text-slate-600 text-sm font-medium mb-4">
+                                    Cakupan luas lintas negara dan benua.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500">
+                                <span>Contoh: 4G/5G/Satelit</span>
+                                <span class="text-orange-600 group-hover:translate-x-1 transition flex items-center gap-1">Detail <i class="fa-solid fa-arrow-right"></i></span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Page Navigation Footer -->
+                <div class="flex justify-between items-center bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <button type="button" onclick="switchPage('beranda')" class="text-slate-600 hover:text-slate-900 font-bold px-5 py-2.5 rounded-xl border border-slate-200 flex items-center gap-2 transition">
+                        <i class="fa-solid fa-arrow-left"></i> Ke Beranda
+                    </button>
+                    <button type="button" onclick="switchPage('media')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl shadow-md flex items-center gap-2 transition">
+                        Lanjut: Media Transmisi <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PAGE 3: MEDIA TRANSMISI INTERAKTIF         -->
+        <!-- ========================================== -->
+        <section id="page-media" class="page-section hidden py-10 px-4">
+            <div class="max-w-7xl mx-auto">
+
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                    <div>
+                        <span class="text-blue-600 font-extrabold text-sm uppercase tracking-wider">Halaman 2 dari 3 • Eksplorasi Teknologi</span>
+                        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-1">4 Media Transmisi Nirkabel</h2>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-200/80 p-1.5 rounded-2xl">
+                        <button type="button" onclick="changeMateri('wifi')" id="tab-wifi" class="materi-tab px-4 py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition bg-white text-blue-600 shadow-sm">
+                            <i class="fa-solid fa-wifi"></i> Wi-Fi
+                        </button>
+                        <button type="button" onclick="changeMateri('bluetooth')" id="tab-bluetooth" class="materi-tab px-4 py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition text-slate-600 hover:text-slate-900">
+                            <i class="fa-brands fa-bluetooth-b"></i> Bluetooth
+                        </button>
+                        <button type="button" onclick="changeMateri('infrared')" id="tab-infrared" class="materi-tab px-4 py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition text-slate-600 hover:text-slate-900">
+                            <i class="fa-solid fa-tower-broadcast"></i> Infrared
+                        </button>
+                        <button type="button" onclick="changeMateri('satellite')" id="tab-satellite" class="materi-tab px-4 py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition text-slate-600 hover:text-slate-900">
+                            <i class="fa-solid fa-satellite"></i> Satelit
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dynamic Content Box -->
+                <div id="materi-content-box" class="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden mb-8">
+                    <!-- Rendered by js/app.js -->
+                </div>
+
+                <!-- Page Navigation Footer -->
+                <div class="flex justify-between items-center bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <button type="button" onclick="switchPage('skala')" class="text-slate-600 hover:text-slate-900 font-bold px-5 py-2.5 rounded-xl border border-slate-200 flex items-center gap-2 transition">
+                        <i class="fa-solid fa-arrow-left"></i> Skala Jaringan
+                    </button>
+                    <button type="button" onclick="switchPage('simulasi')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl shadow-md flex items-center gap-2 transition">
+                        Uji di Lab Simulasi <i class="fa-solid fa-gamepad"></i>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PAGE 4: LAB SIMULASI PRAKTEK               -->
+        <!-- ========================================== -->
+        <section id="page-simulasi" class="page-section hidden py-10 px-4">
+            <div class="max-w-7xl mx-auto">
+
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                    <div>
+                        <span class="text-indigo-600 font-extrabold text-sm uppercase tracking-wider">Halaman 3 dari 3 • Lab Interaktif</span>
+                        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-1">Simulasi Hubungkan Perangkat</h2>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="mission-progress-badge" class="bg-indigo-100 text-indigo-800 font-extrabold px-4 py-2 rounded-xl text-sm">
+                            0 / 4 Misi Selesai
+                        </span>
+                        <button type="button" onclick="resetSimulation()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-4 py-2 rounded-xl text-sm transition flex items-center gap-2">
+                            <i class="fa-solid fa-rotate-right"></i> Reset
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8 mb-8">
+
+                    <!-- Mission List -->
+                    <div class="lg:col-span-5 bg-white p-6 rounded-3xl border border-slate-200 shadow-lg flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-extrabold text-slate-800 mb-4 flex items-center gap-2">
+                                <i class="fa-solid fa-list-check text-blue-600"></i> Pilih Misi Koneksi:
+                            </h3>
+                            <div id="task-list" class="space-y-3">
+                                <!-- Rendered by js/app.js -->
+                            </div>
+                        </div>
+
+                        <div class="mt-6 bg-blue-50 p-4 rounded-2xl border border-blue-100 flex items-center gap-3 text-blue-800 text-sm font-semibold">
+                            <i class="fa-solid fa-circle-info text-blue-600 text-lg"></i>
+                            <span>Klik salah satu misi di atas untuk memilih sinyal transmisi yang cocok.</span>
+                        </div>
+                    </div>
+
+                    <!-- Visual Map Canvas -->
+                    <div class="lg:col-span-7 bg-slate-900 rounded-3xl p-8 border border-slate-800 relative overflow-hidden flex items-center justify-center min-h-[440px] shadow-2xl">
+                        <div class="absolute w-[550px] h-[550px] rounded-full border border-slate-800 pointer-events-none"></div>
+                        <div class="absolute w-[350px] h-[350px] rounded-full border border-slate-800 pointer-events-none"></div>
+
+                        <div class="relative w-full max-w-xl grid grid-cols-3 grid-rows-3 gap-6 place-items-center z-10">
+
+                            <!-- Satelit -->
+                            <div id="dev-satelit" class="col-start-2 row-start-1 flex flex-col items-center opacity-40 transition-all duration-500">
+                                <i class="fa-solid fa-satellite text-5xl text-slate-400 mb-2"></i>
+                                <span class="text-xs font-bold text-white bg-slate-800 border border-slate-700 px-3 py-1 rounded-full">Satelit Orbit</span>
+                            </div>
+
+                            <!-- Router -->
+                            <div id="dev-router" class="col-start-1 row-start-2 flex flex-col items-center opacity-40 transition-all duration-500">
+                                <i class="fa-solid fa-server text-5xl text-slate-400 mb-2"></i>
+                                <span class="text-xs font-bold text-white bg-slate-800 border border-slate-700 px-3 py-1 rounded-full">Router Wi-Fi</span>
+                            </div>
+
+                            <!-- Smartphone -->
+                            <div id="dev-hp" class="col-start-2 row-start-2 flex flex-col items-center opacity-40 transition-all duration-500 relative">
+                                <i class="fa-solid fa-mobile-screen text-5xl text-slate-400 mb-2"></i>
+                                <span class="text-xs font-bold text-white bg-slate-800 border border-slate-700 px-3 py-1 rounded-full">Smartphone</span>
+
+                                <div id="conn-wifi" class="absolute -left-16 top-1/2 -translate-y-1/2 hidden flex items-center justify-center">
+                                    <div class="absolute w-12 h-12 rounded-full border-2 border-blue-400 animate-ripple"></div>
+                                    <i class="fa-solid fa-wifi text-lg text-blue-400 bg-slate-950 p-2 rounded-full border border-blue-500/40"></i>
+                                </div>
+                                <div id="conn-bt" class="absolute -right-16 top-1/2 -translate-y-1/2 hidden flex items-center justify-center">
+                                    <div class="absolute w-12 h-12 rounded-full border-2 border-indigo-400 animate-ripple"></div>
+                                    <i class="fa-brands fa-bluetooth-b text-lg text-indigo-400 bg-slate-950 p-2 rounded-full border border-indigo-500/40"></i>
+                                </div>
+                            </div>
+
+                            <!-- TWS -->
+                            <div id="dev-tws" class="col-start-3 row-start-2 flex flex-col items-center opacity-40 transition-all duration-500">
+                                <i class="fa-solid fa-headphones-simple text-5xl text-slate-400 mb-2"></i>
+                                <span class="text-xs font-bold text-white bg-slate-800 border border-slate-700 px-3 py-1 rounded-full">Earphone TWS</span>
+                            </div>
+
+                            <!-- Remote -->
+                            <div id="dev-remote" class="col-start-1 row-start-3 flex flex-col items-center opacity-40 transition-all duration-500 relative">
+                                <i class="fa-solid fa-gamepad text-5xl text-slate-400 mb-2"></i>
+                                <span class="text-xs font-bold text-white bg-slate-800 border border-slate-700 px-3 py-1 rounded-full">Remote TV</span>
+                                <div id="conn-ir" class="absolute -right-16 top-1/2 -translate-y-1/2 hidden flex items-center justify-center">
+                                    <div class="absolute w-12 h-12 rounded-full border-2 border-red-500 animate-ripple"></div>
+                                    <i class="fa-solid fa-wave-square text-lg text-red-400 bg-slate-950 p-2 rounded-full border border-red-500/40"></i>
+                                </div>
+                            </div>
+
+                            <!-- Smart TV -->
+                            <div id="dev-tv" class="col-start-2 row-start-3 flex flex-col items-center opacity-40 transition-all duration-500">
+                                <i class="fa-solid fa-tv text-5xl text-slate-400 mb-2"></i>
+                                <span class="text-xs font-bold text-white bg-slate-800 border border-slate-700 px-3 py-1 rounded-full">Smart TV</span>
+                            </div>
+
+                            <!-- Parabola Bumi -->
+                            <div id="dev-parabola" class="col-start-3 row-start-3 flex flex-col items-center opacity-40 transition-all duration-500 relative">
+                                <i class="fa-solid fa-satellite-dish text-5xl text-slate-400 mb-2"></i>
+                                <span class="text-xs font-bold text-white bg-slate-800 border border-slate-700 px-3 py-1 rounded-full">Stasiun Bumi</span>
+                                <div id="conn-sat" class="absolute left-1/2 -top-14 -translate-x-1/2 hidden flex items-center justify-center">
+                                    <div class="absolute w-12 h-12 rounded-full border-2 border-orange-400 animate-ripple"></div>
+                                    <i class="fa-solid fa-arrow-up text-lg text-orange-400 bg-slate-950 p-2 rounded-full border border-orange-500/40"></i>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Page Navigation Footer -->
+                <div class="flex justify-between items-center bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <button type="button" onclick="switchPage('media')" class="text-slate-600 hover:text-slate-900 font-bold px-5 py-2.5 rounded-xl border border-slate-200 flex items-center gap-2 transition">
+                        <i class="fa-solid fa-arrow-left"></i> Kembali ke Materi Media
+                    </button>
+                    <button type="button" onclick="switchPage('beranda')" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-6 py-3 rounded-xl flex items-center gap-2 transition">
+                        <i class="fa-solid fa-house"></i> Selesai &amp; Ke Beranda
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Pilihan Teknologi (Lab Simulasi) -->
+    <div id="tech-modal" class="fixed inset-0 bg-slate-950/75 flex items-center justify-center z-50 hidden backdrop-blur-sm p-4">
+        <div class="bg-white p-6 md:p-8 rounded-3xl max-w-xl w-full border border-slate-200 shadow-2xl">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="modal-title" class="text-2xl font-black text-slate-900">Misi</h3>
+                <button type="button" onclick="closeModal()" aria-label="Tutup modal" class="text-slate-400 hover:text-slate-700 w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <p id="modal-desc" class="text-slate-600 font-medium mb-6 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-base"></p>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <button type="button" onclick="checkSimulation('wifi')" class="bg-slate-50 hover:bg-blue-600 border border-slate-200 hover:border-blue-600 rounded-2xl p-4 flex flex-col items-center gap-2 group transition">
+                    <i class="fa-solid fa-wifi text-3xl text-blue-600 group-hover:text-white"></i>
+                    <span class="font-bold text-sm text-slate-700 group-hover:text-white">Wi-Fi</span>
+                </button>
+                <button type="button" onclick="checkSimulation('bluetooth')" class="bg-slate-50 hover:bg-indigo-600 border border-slate-200 hover:border-indigo-600 rounded-2xl p-4 flex flex-col items-center gap-2 group transition">
+                    <i class="fa-brands fa-bluetooth-b text-3xl text-indigo-600 group-hover:text-white"></i>
+                    <span class="font-bold text-sm text-slate-700 group-hover:text-white">Bluetooth</span>
+                </button>
+                <button type="button" onclick="checkSimulation('infrared')" class="bg-slate-50 hover:bg-red-600 border border-slate-200 hover:border-red-600 rounded-2xl p-4 flex flex-col items-center gap-2 group transition">
+                    <i class="fa-solid fa-tower-broadcast text-3xl text-red-600 group-hover:text-white"></i>
+                    <span class="font-bold text-sm text-slate-700 group-hover:text-white">Infrared</span>
+                </button>
+                <button type="button" onclick="checkSimulation('satellite')" class="bg-slate-50 hover:bg-orange-600 border border-slate-200 hover:border-orange-600 rounded-2xl p-4 flex flex-col items-center gap-2 group transition">
+                    <i class="fa-solid fa-satellite text-3xl text-orange-600 group-hover:text-white"></i>
+                    <span class="font-bold text-sm text-slate-700 group-hover:text-white">Satelit</span>
+                </button>
+            </div>
+
+            <div id="sim-feedback" class="mt-5 p-4 rounded-2xl hidden text-sm font-bold"></div>
+        </div>
+    </div>
+
+    <!-- Modal Detail Skala Jaringan -->
+    <div id="skala-modal" class="fixed inset-0 bg-slate-950/75 flex items-center justify-center z-50 hidden backdrop-blur-md p-4 transition-all">
+        <div id="skala-modal-box" class="bg-white p-6 md:p-8 rounded-[2.5rem] max-w-xl w-full border border-slate-200 shadow-2xl transform scale-90 opacity-0 transition-all duration-300 relative overflow-hidden">
+            <div id="modal-skala-img-wrap" class="w-full aspect-video rounded-2xl overflow-hidden mb-6 relative bg-slate-900">
+                <img id="modal-skala-img" src="" alt="Skala Jaringan" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent flex items-end p-4">
+                    <span id="modal-skala-badge" class="px-3 py-1 rounded-lg text-white font-bold text-xs uppercase tracking-wider">Badge</span>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-start mb-3">
+                <h3 id="modal-skala-title" class="text-2xl font-black text-slate-900">Judul Skala</h3>
+                <button type="button" onclick="closeSkalaModal()" aria-label="Tutup modal skala" class="text-slate-400 hover:text-slate-700 w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <p id="modal-skala-desc" class="text-slate-600 font-medium mb-6 text-sm leading-relaxed"></p>
+
+            <div class="grid grid-cols-2 gap-3 mb-6">
+                <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                    <span class="text-xs font-bold text-slate-400 block mb-1">Jangkauan Area</span>
+                    <span id="modal-skala-range" class="text-sm font-extrabold text-slate-800">1 - 10 Meter</span>
+                </div>
+                <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                    <span class="text-xs font-bold text-slate-400 block mb-1">Contoh Perangkat</span>
+                    <span id="modal-skala-examples" class="text-sm font-extrabold text-indigo-600">Bluetooth, TWS</span>
+                </div>
+            </div>
+
+            <button type="button" onclick="closeSkalaModal()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 rounded-2xl transition">
+                Tutup Jendela
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-5 px-4 text-center text-slate-500 text-sm font-medium mt-12">
+        NetLearn © 2026 • Modul Interaktif Jaringan Nirkabel
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
